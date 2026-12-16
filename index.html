@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The DNA — Interactive Biology Explorable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-container">
+    <section id="view-home" class="view-panel active" aria-label="Homepage">
+      <header class="top-nav">
+        <a href="#home" data-view="home" class="nav-link active">Home</a>
+        <a href="#explore" data-view="explore" class="nav-link">Interactive DNA →</a>
+      </header>
+
+      <div style="padding-top: 44px;">
+        <div class="eyebrow" style="margin-bottom: 12px;">INTERACTIVE BIOLOGY EXPLORABLE</div>
+        <h1 class="serif-heading" style="font-size: 48px; line-height: 1.12; margin: 0 0 18px;">The DNA</h1>
+        <p style="font-size: 15.5px; line-height: 1.65; color: var(--text-secondary); max-width: 620px; margin: 0 0 26px;">
+          Explore the molecule that carries the genetic instructions for life. Discover its structure, understand how its components connect, and learn how DNA stores and passes on information.
+        </p>
+        <button type="button" class="btn-primary" data-view="explore">
+          Explore the DNA →
+        </button>
+      </div>
+
+      <hr class="thin-rule" />
+
+      <div aria-labelledby="what-you-explore-heading">
+        <h2 id="what-you-explore-heading" class="serif-heading" style="font-size: 26px; margin: 0;">What You Will Explore</h2>
+
+        <div class="explore-cards-grid">
+          <button type="button" class="topic-card" data-view="explore" data-scroll-target="sec-dna-structure">
+            <div>
+              <h3>DNA Structure</h3>
+              <p>Understand the double helix and discover how two strands form the structure of DNA.</p>
+            </div>
+          </button>
+
+          <button type="button" class="topic-card" data-view="explore" data-scroll-target="sec-four-bases">
+            <div>
+              <h3>The Four Bases</h3>
+              <p>Explore Adenine, Thymine, Guanine, and Cytosine and understand how they pair together.</p>
+            </div>
+          </button>
+
+          <button type="button" class="topic-card" data-view="explore" data-scroll-target="sec-replication">
+            <div>
+              <h3>DNA Replication</h3>
+              <p>Discover how DNA makes a copy of itself.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+      <hr class="thin-rule" />
+
+      <div aria-labelledby="sources-heading">
+        <h2 id="sources-heading" class="serif-heading" style="font-size: 22px; margin: 0;">Sources &amp; References</h2>
+        <ul class="sources-list">
+          <li>
+            <a href="https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA" target="_blank" rel="noopener noreferrer">
+              National Human Genome Research Institute (NHGRI / NIH) — Deoxyribonucleic Acid (DNA) Fact Sheet
+            </a>
+          </li>
+          <li>
+            <a href="https://medlineplus.gov/genetics/understanding/basics/dna/" target="_blank" rel="noopener noreferrer">
+              MedlinePlus Genetics (NIH) — What Is DNA?
+            </a>
+          </li>
+          <li>
+            <a href="https://www.nature.com/scitable/topicpage/discovery-of-dna-structure-and-function-397/" target="_blank" rel="noopener noreferrer">
+              Nature Scitable — Discovery of DNA Structure and Function
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="view-explore" class="view-panel" aria-label="Interactive DNA Exploration">
+      <header class="top-nav">
+        <a href="#home" data-view="home" class="nav-link">← Back to Home</a>
+        <span class="nav-link active" style="cursor: default;">Interactive DNA</span>
+      </header>
+
+      <div style="padding-top: 36px;">
+        <h1 class="serif-heading" style="font-size: 42px; line-height: 1.15; margin: 0 0 12px;">The DNA</h1>
+        <p style="font-size: 15px; line-height: 1.65; color: var(--text-secondary); max-width: 650px; margin: 0;">
+          A DNA double helix consists of two complementary, antiparallel strands joined by paired nitrogenous bases. Select a control button below or click directly on a part of the diagram to examine how the molecule is organized.
+        </p>
+      </div>
+
+      <div class="controls-row" role="group" aria-label="DNA diagram controls">
+        <span class="controls-label">View:</span>
+        <button type="button" id="btn-mode-all" class="mode-btn active" data-highlight-mode="all">
+          All Components
+        </button>
+        <button type="button" id="btn-mode-strands" class="mode-btn" data-highlight-mode="strands">
+          Highlight Two Strands
+        </button>
+        <button type="button" id="btn-mode-pairs" class="mode-btn" data-highlight-mode="pairs">
+          Highlight Base Pairs
+        </button>
+        <button type="button" id="btn-mode-nucleotide" class="mode-btn" data-highlight-mode="nucleotide">
+          Show Nucleotide
+        </button>
+      </div>
+      <div id="selection-explanation" class="selection-caption" role="status" aria-live="polite">
+        <strong>All Components:</strong> Two antiparallel sugar-phosphate backbones twist around a central axis while complementary base pairs (A–T and G–C) link the strands across the middle.
+      </div>
+
+      <div class="diagram-frame">
+        <svg id="dna-helix-svg" viewBox="0 0 732 450" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flat 2D scientific illustration of a DNA double helix showing two antiparallel strands, sugar-phosphate backbones, base pairs A, T, G, C, and a nucleotide callout">
+          <defs>
+            <pattern id="small-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1EFEA" stroke-width="0.7" />
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="732" height="450" fill="url(#small-grid)" />
+          <text x="235" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Strand 1 (5' → 3')</text>
+          <text x="345" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#6E6C66">Base Pairs</text>
+          <text x="455" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#52606D">Strand 2 (3' ← 5')</text>
+          <g id="svg-rungs-layer"></g>
+          <g id="svg-strands-layer" class="dna-interactive" data-part="strands">
+            <path id="strand-1-path"
+                  d="M 235 42 C 145 78, 145 114, 235 150 C 325 186, 325 222, 235 258 C 145 294, 145 330, 235 366 C 285 386, 305 402, 315 416"
+                  fill="none" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+            <path id="strand-2-path"
+                  d="M 455 42 C 545 78, 545 114, 455 150 C 365 186, 365 222, 455 258 C 545 294, 545 330, 455 366 C 405 386, 385 402, 375 416"
+                  fill="none" stroke="#52606D" stroke-width="5.5" stroke-linecap="round" />
+            <g id="svg-backbone-nodes"></g>
+            <text x="235" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1E293B">5'</text>
+            <text x="318" y="431" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1E293B">3'</text>
+            <text x="455" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#52606D">3'</text>
+            <text x="372" y="431" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#52606D">5'</text>
+          </g>
+
+          <g transform="translate(14, 52)">
+            <rect x="0" y="0" width="128" height="148" rx="2" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="1" />
+            <text x="10" y="18" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#141413">Nitrogenous Bases</text>
+            <rect x="10" y="28" width="14" height="14" rx="2" fill="#2B5B84" />
+            <text x="30" y="39" font-family="Inter, sans-serif" font-size="11" fill="#141413">Adenine (A)</text>
+            <rect x="10" y="48" width="14" height="14" rx="2" fill="#9C5A2B" />
+            <text x="30" y="59" font-family="Inter, sans-serif" font-size="11" fill="#141413">Thymine (T)</text>
+            <rect x="10" y="68" width="14" height="14" rx="2" fill="#2E6B52" />
+            <text x="30" y="79" font-family="Inter, sans-serif" font-size="11" fill="#141413">Guanine (G)</text>
+            <rect x="10" y="88" width="14" height="14" rx="2" fill="#8C3B4A" />
+            <text x="30" y="99" font-family="Inter, sans-serif" font-size="11" fill="#141413">Cytosine (C)</text>
+            <line x1="10" y1="112" x2="118" y2="112" stroke="#E6E4DC" stroke-width="1" />
+            <line x1="10" y1="126" x2="24" y2="126" stroke="#141413" stroke-width="1.5" stroke-dasharray="2 2" />
+            <text x="30" y="130" font-family="Inter, sans-serif" font-size="10" fill="#4A4945">Hydrogen bond</text>
+          </g>
+
+          <g id="svg-nucleotide-callout" class="dna-interactive" data-part="nucleotide" transform="translate(530, 52)">
+            <polyline points="0,42 -22,42 -295,42" fill="none" stroke="#141413" stroke-width="1" stroke-dasharray="3 2" opacity="0.55" />
+            <rect id="nucleotide-box-rect" x="0" y="0" width="188" height="202" rx="2" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" />
+            <text x="12" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#141413">Single Nucleotide</text>
+            <text x="12" y="33" font-family="Inter, sans-serif" font-size="10" fill="#6E6C66">Click to inspect subunit</text>
+            <circle cx="34" cy="64" r="14" fill="#141413" />
+            <text x="34" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">P</text>
+            <text x="56" y="61" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#141413">Phosphate</text>
+            <text x="56" y="74" font-family="Inter, sans-serif" font-size="10" fill="#6E6C66">Group</text>
+            <line x1="48" y1="64" x2="82" y2="96" stroke="#141413" stroke-width="1.6" />
+            <polygon points="94,82 110,94 104,114 84,114 78,94" fill="#F2F0EA" stroke="#141413" stroke-width="1.5" />
+            <text x="94" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#141413">S</text>
+            <text x="118" y="96" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#141413">Sugar</text>
+            <text x="118" y="109" font-family="Inter, sans-serif" font-size="10" fill="#6E6C66">(Deoxyribose)</text>
+            <line x1="94" y1="114" x2="94" y2="142" stroke="#141413" stroke-width="1.6" />
+            <rect x="44" y="142" width="100" height="26" rx="2" fill="#2B5B84" />
+            <text x="94" y="159" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Base (A, T, G, C)</text>
+            <text x="94" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4A4945">Sugar + Phosphate = Backbone</text>
+          </g>
+        </svg>
+      </div>
+      <div class="diagram-caption">
+        Figure 1. Two antiparallel strands (5'→3' and 3'→5') form the double helix. Adenine (A) pairs with Thymine (T) via two hydrogen bonds; Guanine (G) pairs with Cytosine (C) via three hydrogen bonds.
+      </div>
+
+      <article id="sec-dna-structure" class="textbook-section">
+        <h2>DNA Structure</h2>
+        <p>
+          DNA (deoxyribonucleic acid) has a double helix structure—often compared to a gently twisted ladder. The outer rails of the ladder are two long <strong>sugar-phosphate backbones</strong> built from alternating deoxyribose sugar molecules and phosphate groups joined by strong chemical bonds.
+        </p>
+        <p>
+          The two strands are <strong>antiparallel</strong>, meaning they run in opposite chemical directions: one strand runs from its 5' end to its 3' end, while the partner strand runs from 3' to 5'. Across the center of the helix, nitrogenous bases pair up and are held together by weak <strong>hydrogen bonds</strong>, which keep the two strands joined yet allow them to separate when DNA is copied.
+        </p>
+      </article>
+
+      <article id="sec-four-bases" class="textbook-section">
+        <h2>The Four Bases</h2>
+        <p>
+          Genetic information is encoded along each DNA strand using four nitrogenous bases:
+        </p>
+        <ul class="bases-summary-list">
+          <li><span class="base-tag tag-a">A</span><strong>Adenine</strong> — pairs with Thymine using two hydrogen bonds.</li>
+          <li><span class="base-tag tag-t">T</span><strong>Thymine</strong> — pairs with Adenine using two hydrogen bonds.</li>
+          <li><span class="base-tag tag-g">G</span><strong>Guanine</strong> — pairs with Cytosine using three hydrogen bonds.</li>
+          <li><span class="base-tag tag-c">C</span><strong>Cytosine</strong> — pairs with Guanine using three hydrogen bonds.</li>
+        </ul>
+        <p>
+          Because pairing is complementary, knowing the base sequence on one strand immediately determines the sequence on the opposite strand.
+        </p>
+        <div class="pairing-rule-line">
+          <strong>Complementary Base Pairing Rules:</strong> &nbsp; Adenine (A) pairs with Thymine (T) &nbsp;|&nbsp; Guanine (G) pairs with Cytosine (C)
+        </div>
+      </article>
+
+      <article id="sec-nucleotides" class="textbook-section">
+        <h2>Nucleotides</h2>
+        <p>
+          A <strong>nucleotide</strong> is the basic structural unit of a DNA strand. Every nucleotide is made up of three parts:
+        </p>
+        <ul class="bases-summary-list">
+          <li><strong>Deoxyribose sugar:</strong> A five-carbon sugar molecule that anchors the base and links to neighboring nucleotides.</li>
+          <li><strong>Phosphate group:</strong> Connects the sugar of one nucleotide to the sugar of the next along the backbone.</li>
+          <li><strong>Nitrogenous base:</strong> One of the four bases (A, T, G, or C) that faces inward to pair with the complementary strand.</li>
+        </ul>
+      </article>
+
+      <article id="sec-replication" class="textbook-section">
+        <h2>DNA Replication</h2>
+        <p>
+          Before a cell divides, it makes a copy of its DNA so each new cell receives the full set of instructions. DNA replication is <strong>semiconservative</strong>: the two strands unwind, each original strand serves as a template, and complementary bases pair with exposed bases to produce two complete DNA molecules—each containing one original strand and one new strand.
+        </p>
+
+        <div class="diagram-frame" style="margin-top: 16px;">
+          <svg viewBox="0 0 732 168" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step flat 2D diagram of DNA replication from separation to two DNA molecules">
+            <g transform="translate(8, 10)">
+              <rect x="0" y="0" width="168" height="148" rx="2" fill="#FCFBF8" stroke="#DFDDD5" />
+              <text x="84" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#141413">1. Strands Separate</text>
+              <path d="M 24 68 L 76 68 Q 104 68, 132 44 L 148 44" fill="none" stroke="#1E293B" stroke-width="3" />
+              <path d="M 24 102 L 76 102 Q 104 102, 132 126 L 148 126" fill="none" stroke="#52606D" stroke-width="3" />
+              <line x1="42" y1="71" x2="42" y2="99" stroke="#6E6C66" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="62" y1="71" x2="62" y2="99" stroke="#6E6C66" stroke-width="1.2" stroke-dasharray="2 2" />
+              <text x="84" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4A4945">Helix unwinds &amp; unzips</text>
+            </g>
+            <g transform="translate(188, 10)">
+              <rect x="0" y="0" width="168" height="148" rx="2" fill="#FCFBF8" stroke="#DFDDD5" />
+              <text x="84" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#141413">2. Templates Exposed</text>
+              <line x1="22" y1="48" x2="146" y2="48" stroke="#1E293B" stroke-width="3" />
+              <rect x="34" y="51" width="16" height="14" rx="1.5" fill="#2B5B84" />
+              <text x="42" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#FFF">A</text>
+              <rect x="76" y="51" width="16" height="14" rx="1.5" fill="#2E6B52" />
+              <text x="84" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#FFF">G</text>
+              <rect x="118" y="51" width="16" height="14" rx="1.5" fill="#8C3B4A" />
+              <text x="126" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#FFF">C</text>
+              <line x1="22" y1="114" x2="146" y2="114" stroke="#52606D" stroke-width="3" />
+              <rect x="34" y="97" width="16" height="14" rx="1.5" fill="#9C5A2B" />
+              <text x="42" y="107" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#FFF">T</text>
+              <rect x="76" y="97" width="16" height="14" rx="1.5" fill="#8C3B4A" />
+              <text x="84" y="107" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#FFF">C</text>
+              <rect x="118" y="97" width="16" height="14" rx="1.5" fill="#2E6B52" />
+              <text x="126" y="107" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#FFF">G</text>
+              <text x="84" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4A4945">Each strand guides pairing</text>
+            </g>
+
+            <g transform="translate(368, 10)">
+              <rect x="0" y="0" width="168" height="148" rx="2" fill="#FCFBF8" stroke="#DFDDD5" />
+              <text x="84" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#141413">3. Bases Pair Up</text>
+              <line x1="22" y1="38" x2="146" y2="38" stroke="#1E293B" stroke-width="2.5" />
+              <rect x="34" y="40" width="14" height="12" rx="1.5" fill="#2B5B84" />
+              <rect x="34" y="55" width="14" height="12" rx="1.5" fill="#9C5A2B" />
+              <line x1="22" y1="69" x2="112" y2="69" stroke="#2B5B84" stroke-width="2.5" stroke-dasharray="4 2" />
+              <line x1="22" y1="122" x2="146" y2="122" stroke="#52606D" stroke-width="2.5" />
+              <rect x="34" y="108" width="14" height="12" rx="1.5" fill="#9C5A2B" />
+              <rect x="34" y="93" width="14" height="12" rx="1.5" fill="#2B5B84" />
+              <line x1="56" y1="91" x2="146" y2="91" stroke="#2B5B84" stroke-width="2.5" stroke-dasharray="4 2" />
+              <text x="84" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4A4945">A–T and G–C join in</text>
+            </g>
+
+            <g transform="translate(548, 10)">
+              <rect x="0" y="0" width="176" height="148" rx="2" fill="#FCFBF8" stroke="#DFDDD5" />
+              <text x="88" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#141413">4. Two DNA Molecules</text>
+              <line x1="24" y1="40" x2="152" y2="40" stroke="#1E293B" stroke-width="2.5" />
+              <line x1="42" y1="42" x2="42" y2="58" stroke="#6E6C66" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="88" y1="42" x2="88" y2="58" stroke="#6E6C66" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="134" y1="42" x2="134" y2="58" stroke="#6E6C66" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="24" y1="60" x2="152" y2="60" stroke="#2B5B84" stroke-width="2.5" />
+              <line x1="24" y1="94" x2="152" y2="94" stroke="#2B5B84" stroke-width="2.5" />
+              <line x1="42" y1="96" x2="42" y2="112" stroke="#6E6C66" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="88" y1="96" x2="88" y2="112" stroke="#6E6C66" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="134" y1="96" x2="134" y2="112" stroke="#6E6C66" stroke-width="1.2" stroke-dasharray="2 2" />
+              <line x1="24" y1="114" x2="152" y2="114" stroke="#52606D" stroke-width="2.5" />
+              <text x="88" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4A4945">2 identical copies formed</text>
+            </g>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          Figure 2. Semiconservative replication: each resulting double helix pairs one original strand with one newly synthesized strand.
+        </div>
+      </article>
+
+      <article id="sec-genes-chromosomes" class="textbook-section">
+        <h2>Genes and Chromosomes</h2>
+        <p>
+          A <strong>gene</strong> is a specific segment of DNA whose base sequence provides instructions for making a functional product, such as a protein. A single DNA molecule contains many genes separated along its length.
+        </p>
+        <p>
+          Because DNA molecules are very long, cells wrap DNA around histone proteins to form chromatin and pack it into compact structures called <strong>chromosomes</strong> inside the cell nucleus. Human body cells normally contain 46 chromosomes arranged in 23 pairs.
+        </p>
+
+        <div class="diagram-frame" style="margin-top: 16px;">
+          <svg viewBox="0 0 732 118" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flat 2D diagram showing DNA double helix, a gene segment, and a packaged chromosome">
+            <path d="M 28 36 C 64 36, 64 82, 100 82 C 136 82, 136 36, 172 36" fill="none" stroke="#1E293B" stroke-width="3" />
+            <path d="M 28 82 C 64 82, 64 36, 100 36 C 136 36, 136 82, 172 82" fill="none" stroke="#52606D" stroke-width="3" />
+            <text x="100" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#141413">DNA Double Helix</text>
+            <line x1="188" y1="59" x2="226" y2="59" stroke="#6E6C66" stroke-width="1.4" />
+            <polygon points="226,55 234,59 226,63" fill="#6E6C66" />
+            <rect x="246" y="43" width="170" height="32" rx="2" fill="#F2F0EA" stroke="#141413" stroke-width="1.2" />
+            <rect x="292" y="43" width="78" height="32" fill="#2B5B84" fill-opacity="0.18" stroke="#2B5B84" stroke-width="1.5" />
+            <text x="331" y="63" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#141413">Gene Segment</text>
+            <text x="331" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#141413">Functional Gene</text>
+            <line x1="432" y1="59" x2="470" y2="59" stroke="#6E6C66" stroke-width="1.4" />
+            <polygon points="470,55 478,59 470,63" fill="#6E6C66" />
+            <path d="M 556 26 C 566 46, 566 72, 556 92" fill="none" stroke="#141413" stroke-width="9" stroke-linecap="round" />
+            <path d="M 594 26 C 584 46, 584 72, 594 92" fill="none" stroke="#141413" stroke-width="9" stroke-linecap="round" />
+            <circle cx="575" cy="59" r="4" fill="#9C5A2B" />
+            <text x="575" y="109" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#141413">Chromosome</text>
+          </svg>
+        </div>
+      </article>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
