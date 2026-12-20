@@ -10,8 +10,12 @@ Technologies Used
 
 HTML, CSS, JavaScript
 
+The theme refrence is taken from one of the example present in the offical page.
+
 AI Assistance
 
 AI tools, including Google Gemini and ChatGPT, were used during the development process for planning, understanding concepts, debugging, and improving different parts of the project.
 
-The project was reviewed and refined throughout development to achieve the final result.
+The main structure of the dna was made by using gemini ai and when we click on the dna part and its respective detail pop up , this feature is also made by using gemini. The presentation in DNA Replication and Genes and Chromosomes are made my AI.
+
+The project was reviewed and refined by me throughout development to achieve the final result.
